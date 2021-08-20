@@ -24,34 +24,23 @@ See the [JitPack](https://jitpack.io/#lokka30/MicroLib/) page to see what versio
 3. Maven shade plugin
 Notes:
 * This puts MicroLib into your plugin's built .jar file.
-* It is configured below to relocate the shaded package so that it does not conflict with other plugins that also shade MicroLib
-* Make sure you change `YOUR.GROUPID.HERE` with e.g. `me.example.spigotplugin`.
+* It is configured below to relocate the shaded package so that it does not conflict with other plugins that also shade MicroLib.
+* If you do not relocate MicroLib within your project then it will conflict with any other projects using MicroLib.
 ```
 <build>
     <plugins>
         <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-shade-plugin</artifactId>
-            <version>3.1.0</version>
+            <version>3.2.4</version>
             <configuration>
                 <relocations>
                     <relocation>
                         <pattern>me.lokka30.microlib</pattern>
-                        <shadedPattern>${project.groupid}.microlib</shadedPattern>
+                        <shadedPattern>${project.groupId}.microlib</shadedPattern>
                     </relocation>
                 </relocations>
             </configuration>
-            <executions>
-                <execution>
-                    <phase>package</phase>
-                    <goals>
-                        <goal>shade</goal>
-                    </goals>
-                    <configuration>
-                        <createDependencyReducedPom>false</createDependencyReducedPom>
-                    </configuration>
-                </execution>
-            </executions>
         </plugin>
     </plugins>
 </build>
